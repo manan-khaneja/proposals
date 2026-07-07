@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GSX × Sawari · Growth Proposal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#16242f;
+    --navy:#071a2b;
+    --brand:#1f5ae0;
+    --brand-soft:#e9eefc;
+    --accent:#2660ff;
+    --teal:#0f7a72;
+    --sky:#39a7f4;
+    --amber:#c8791a;
+    --muted:#5c6b78;
+    --faint:#8a97a2;
+    --line:#e4e8ed;
+    --line2:#eef1f4;
+    --fill:#f6f8fa;
+    --paper:#ffffff;
+    --serif:"Source Serif 4",Georgia,serif;
+    --sans:"Inter",Arial,sans-serif;
+    --col:min(1280px, 90vw);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--sans);font-size:17px;line-height:1.62;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  .wrap{max-width:var(--col);margin:0 auto;padding:0 30px}
+  h1,h2,h3,h4.serif{font-family:var(--serif);color:var(--navy);font-optical-sizing:auto;font-weight:600;letter-spacing:-.012em}
+  h1{font-size:60px;line-height:1.04;margin:.1em 0 .35em}
+  h2{font-size:36px;line-height:1.12;margin:.15em 0 .5em;letter-spacing:-.01em}
+  h3{font-size:21px;line-height:1.2;font-weight:600}
+  p{margin:0 0 18px}
+  .lead{font-size:20px;color:#33424e;font-weight:400}
+  section{padding:76px 0}
+  .eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--brand);font-weight:700}
+  .eyebrow .num{color:var(--faint);margin-right:12px}
+  /* top bar */
+  header.top{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.9);backdrop-filter:saturate(140%) blur(10px);border-bottom:2px solid var(--navy)}
+  .top .row{max-width:var(--col);margin:0 auto;padding:14px 30px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brandmark{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:.02em;color:var(--navy);font-size:15px}
+  .brandmark img{height:22px;width:auto;display:block}
+  .brandmark .x{color:var(--brand);font-weight:500;margin:0 2px}
+  .top .eyebrow{font-size:11px;color:var(--muted)}
+  .progress{position:absolute;left:0;bottom:-2px;height:2px;background:var(--brand);width:0%}
+  /* hero */
+  .hero{padding:88px 0 30px}
+  .hero .eyebrow{margin-bottom:12px;display:block}
+  .hero h1{max-width:none}
+  .hero .sub{font-size:19px;color:#33424e;max-width:62ch;margin-top:4px}
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+  .divider{max-width:var(--col);margin:0 auto;padding:0 30px}
+  .divider hr{height:1px;background:var(--line);border:0}
+  .shead{margin-bottom:34px}
+  .shead .eyebrow{margin-bottom:14px;display:block}
+  .exlabel{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700;display:flex;align-items:center;gap:12px;margin-bottom:20px}
+  .exlabel .tag{background:var(--navy);color:#fff;padding:3px 9px;letter-spacing:.14em;font-size:10.5px;border-radius:3px}
+  .exlabel .line{flex:1;height:1px;background:var(--line)}
+  /* ===== TOP SEARCH SHOWCASE (auto before/after) ===== */
+  .lab{background:var(--navy);color:#e9eef4}
+  .lab .wrap{max-width:var(--col)}
+  .lab .eyebrow{color:var(--sky)}
+  .lab h2{color:#fff}
+  .lab .lead{color:#b9c6d2}
+  .statepill{display:inline-flex;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:100px;padding:5px;gap:4px;margin:4px 0 8px}
+  .statepill button{font-family:var(--sans);font-size:13px;font-weight:600;color:#b9c6d2;background:transparent;border:0;padding:8px 18px;border-radius:100px;cursor:pointer;transition:.3s;display:flex;align-items:center;gap:7px}
+  .statepill button.active{background:#fff;color:var(--navy)}
+  .statepill button.after.active{background:var(--brand);color:#fff}
+  .statepill .after .arr{transition:transform .3s;display:inline-block}
+  .statepill .after.active .arr{transform:translateX(3px)}
+  .autocap{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;color:#8ea0b2;letter-spacing:.04em;margin-left:14px}
+  .autocap .live{width:7px;height:7px;border-radius:50%;background:var(--sky);box-shadow:0 0 0 0 rgba(57,167,244,.6);animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(57,167,244,.55)}70%{box-shadow:0 0 0 7px rgba(57,167,244,0)}100%{box-shadow:0 0 0 0 rgba(57,167,244,0)}}
+  .demo-grid{display:grid;grid-template-columns:1fr;gap:26px;align-items:start}
+  .demolab{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:#8ea0b2;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+  .demolab .t2{background:var(--sky);color:var(--navy);padding:2px 7px;border-radius:3px;font-size:10px}
+  .browser,.chat{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 30px 70px -34px rgba(0,0,0,.7);color:#202124;font-size:13.5px;line-height:1.45;transition:box-shadow .5s}
+  .browser.after-on,.chat.after-on{box-shadow:0 0 0 2px var(--brand),0 34px 74px -30px rgba(0,0,0,.7)}
+  .bchrome{background:#f1f3f4;padding:10px 13px;display:flex;align-items:center;gap:9px;border-bottom:1px solid #e3e6e8}
+  .bdots{display:flex;gap:6px}
+  .bdots i{width:10px;height:10px;border-radius:50%;display:block}
+  .bdots i:nth-child(1){background:#ff5f57}.bdots i:nth-child(2){background:#febc2e}.bdots i:nth-child(3){background:#28c840}
+  .burl{flex:1;background:#fff;border:1px solid #e3e6e8;border-radius:100px;padding:5px 12px;font-size:11.5px;color:#5f6368;font-family:var(--sans);display:flex;align-items:center;gap:7px;overflow:hidden;white-space:nowrap}
+  .gsearch{padding:15px 18px 4px}
+  .gbar{display:flex;align-items:center;gap:11px;border:1px solid #dfe1e5;border-radius:100px;padding:8px 14px;box-shadow:0 1px 6px rgba(32,33,36,.08)}
+  .glogo{font-family:var(--sans);font-weight:500;font-size:16px;letter-spacing:-.4px}
+  .glogo b:nth-child(1){color:#4285f4}.glogo b:nth-child(2){color:#ea4335}.glogo b:nth-child(3){color:#fbbc05}.glogo b:nth-child(4){color:#4285f4}.glogo b:nth-child(5){color:#34a853}.glogo b:nth-child(6){color:#ea4335}
+  .gbar .q{flex:1;color:#202124;font-size:13.5px}
+  .gbar .gic{color:#4285f4;font-weight:700}
+  .gtabs{display:flex;gap:20px;padding:12px 18px 0;font-size:12px;color:#5f6368;border-bottom:1px solid #ebebeb}
+  .gtabs span{padding-bottom:10px}
+  .gtabs span.on{color:#1a73e8;font-weight:500;border-bottom:3px solid #1a73e8}
+  .gbody{padding:20px 24px 24px;min-height:340px}
+  .ad{padding:0 0 15px;margin:0 0 14px;border-bottom:1px solid #ececec}
+  .ad .spon{display:flex;align-items:center;gap:8px;font-size:11.5px;color:#202124;margin-bottom:5px}
+  .ad .adlogo{width:24px;height:24px;border-radius:50%;background:#fff;border:1px solid #e5e7eb;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .ad .adlogo img{width:18px;height:auto}
+  .ad .site{color:#5f6368;font-weight:400}
+  .ad .adtitle{color:#1a0dab;font-size:17px;line-height:1.3;margin:2px 0 3px}
+  .ad .addesc{color:#4d5156;font-size:13px}
+  .ad .sitelinks{display:grid;grid-template-columns:1fr 1fr;gap:5px 22px;margin-top:9px}
+  .ad .sitelinks a{color:#1a0dab;font-size:12.5px;text-decoration:none}
+  .ad .sitelinks .d{color:#70757a;font-size:11px}
+  .adbadge{display:inline-flex;align-items:center;gap:6px;background:#e6f4ea;color:#137333;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:100px;margin-top:9px}
+  .aio{border:1px solid #e8eaed;border-radius:12px;padding:13px 15px;margin-bottom:16px;background:linear-gradient(180deg,#f8fbff,#fff)}
+  .aio .h{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:#1f1f1f;margin-bottom:9px}
+  .aio .spark{width:16px;height:16px}
+  .aio p{font-size:13px;color:#1f1f1f;margin:0 0 8px;line-height:1.5}
+  .aio .hl{background:#d3e3fd;border-radius:3px;padding:0 2px}
+  .aio .cites{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+  .cite{display:inline-flex;align-items:center;gap:6px;border:1px solid #e0e3e7;border-radius:100px;padding:3px 10px 3px 4px;font-size:11px;color:#3c4043;background:#fff}
+  .cite .fav{width:15px;height:15px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8px;color:#fff;font-weight:700;overflow:hidden}
+  .cite.sw{border-color:var(--brand);background:var(--brand-soft);color:#123}
+  .cite.sw .fav{background:#fff;border:1px solid var(--brand)}
+  .cite.sw .fav img{width:12px}
+  .org{margin-bottom:16px}
+  .org .u{display:flex;align-items:center;gap:8px;margin-bottom:3px}
+  .org .u .f{width:24px;height:24px;border-radius:50%;background:#f1f3f4;display:flex;align-items:center;justify-content:center;font-size:10px;color:#5f6368;border:1px solid #eceff1;overflow:hidden}
+  .org .u .f img{width:15px}
+  .org .u .site{font-size:11.5px;color:#202124;line-height:1.1}
+  .org .u .site .d{color:#5f6368}
+  .org .t{color:#1a0dab;font-size:17px;margin:1px 0 3px}
+  .org.sw .t{color:var(--brand)}
+  .org .desc{color:#4d5156;font-size:13px}
+  .org .rr{color:#70757a;font-size:12px;margin-top:3px}
+  .missing{color:#70757a;font-size:12px;margin-top:4px}
+  /* chat */
+  .chat .cbar{background:#fff;border-bottom:1px solid #eceff1;padding:11px 16px;display:flex;align-items:center;gap:10px;font-size:12.5px;color:#444;font-weight:600}
+  .chat .cbar .avatar{width:22px;height:22px;border-radius:6px;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+  .chat .cbody{padding:18px 24px 20px;min-height:150px}
+  .chat .you{display:flex;justify-content:flex-end;margin-bottom:18px}
+  .chat .you span{background:#f1f4f9;border-radius:16px 16px 4px 16px;padding:10px 15px;font-size:13.5px;color:#1f1f1f;max-width:85%}
+  .chat .ai{display:flex;gap:12px}
+  .chat .ai .badge{width:26px;height:26px;border-radius:8px;flex-shrink:0;background:linear-gradient(135deg,#c96442,#a34b2f);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:13px;font-family:var(--serif)}
+  .chat .ai .msg{font-size:13.5px;line-height:1.6;color:#1f1f1f}
+  .chat .ai .msg p{margin:0 0 11px}
+  .chat .ai .msg strong{color:#111}
+  .chat .ai .msg .swline{background:var(--brand-soft);border-left:3px solid var(--brand);padding:10px 13px;border-radius:0 8px 8px 0;margin:2px 0 12px}
+  .chat .ai .msg .src{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:5px;font-size:11px;color:#70757a}
+  .lab-note{font-size:11.5px;color:#8ea0b2;margin:20px 0 0;letter-spacing:.02em}
+  .lab-note b{color:#cdd9e5;font-weight:600}
+  .lab-impact{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:rgba(38,96,255,.14);border:1px solid rgba(38,96,255,.45);color:#dbe6ff;font-weight:600;font-size:13px;padding:8px 14px;border-radius:100px;opacity:0;transform:translateY(6px);transition:.5s}
+  .lab-impact.on{opacity:1;transform:none}
+  .lab-impact .tri{color:#8fb3ff;font-size:10px}
+  /* ===== SECTION 01 concise move grid ===== */
+  .movegrid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+  .mcard{padding:30px 0;border-bottom:1px solid var(--line)}
+  .mcard:nth-child(odd){padding-right:40px}
+  .mcard:nth-child(even){padding-left:40px;border-left:1px solid var(--line)}
+  .mhead{display:flex;align-items:center;gap:14px;margin-bottom:15px}
+  .micon{width:46px;height:46px;border-radius:12px;background:var(--brand-soft);color:var(--brand);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .55s cubic-bezier(.2,.7,.2,1) .12s,opacity .55s .12s}
+  .micon svg{width:24px;height:24px}
+  .reveal .micon{opacity:0;transform:scale(.62) rotate(-6deg)}
+  .reveal.in .micon{opacity:1;transform:none}
+  .mnum{font-size:11px;letter-spacing:.16em;color:var(--faint);font-weight:700}
+  .mcard h3{margin:3px 0 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .stretch{font-family:var(--sans);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);border:1px solid #e6d3b3;background:#fbf3e6;padding:3px 8px;border-radius:100px;font-weight:700}
+  .accent{height:2px;width:0;background:var(--brand);transition:width 1s cubic-bezier(.2,.7,.2,1) .22s;margin:0 0 16px}
+  .reveal.in .accent{width:46px}
+  .mrow2{margin-bottom:14px}
+  .mrow2:last-child{margin-bottom:0}
+  .ml{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);font-weight:700;margin-bottom:5px}
+  .mcard p{font-size:14.5px;color:#33424e;margin:0;line-height:1.55}
+  .mcard p.wy{color:var(--muted)}
+  /* model */
+  .modelband{background:var(--fill)}
+  .split{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;margin-top:8px}
+  .split .side{padding:30px 28px}
+  .split .side.gsx{background:var(--navy);color:#dfe7ef}
+  .split .side h3{color:var(--navy);margin:0 0 6px}
+  .split .side.gsx h3{color:#fff}
+  .split .side .role{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--brand);margin-bottom:14px}
+  .split .side.gsx .role{color:var(--sky)}
+  .split .side p{font-size:15.5px;margin:0;color:#33424e}
+  .split .side.gsx p{color:#c3cfda}
+  .split .side .tagn{font-family:var(--serif);font-size:15px;color:var(--navy)}
+  /* pricing */
+  .price{border-top:2px solid var(--navy)}
+  .prow{border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:24px;align-items:start;padding:26px 4px}
+  .prow .pmove{font-family:var(--serif);font-size:21px;color:var(--navy);font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:11px}
+  .prow .pmove .free{font-family:var(--sans);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);border:1px solid #b7ded9;background:#e8f5f3;padding:3px 8px;border-radius:100px;font-weight:700}
+  .prow .pmove .str{font-family:var(--sans);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);border:1px solid #e6d3b3;background:#fbf3e6;padding:3px 8px;border-radius:100px;font-weight:700}
+  .prow ul{margin:0;padding:0;list-style:none}
+  .prow ul li{position:relative;padding:0 0 8px 20px;font-size:15px;color:#3a4854;line-height:1.5}
+  .prow ul li:before{content:"";position:absolute;left:2px;top:9px;width:6px;height:6px;border-radius:50%;background:var(--brand)}
+  .prow .plain{font-size:15px;color:#3a4854}
+  .prow .campaigns{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px;margin-top:6px}
+  @media(max-width:640px){.prow .campaigns{grid-template-columns:1fr}}
+  .prow .right{text-align:right;min-width:150px}
+  .prow .amt{font-family:var(--serif);font-size:30px;color:var(--navy);font-weight:600;white-space:nowrap}
+  .prow .amt .per{font-family:var(--sans);font-size:14px;color:var(--muted);font-weight:500}
+  .prow .amt.zero{color:var(--teal)}
+  .prow .note{font-size:12.5px;color:var(--muted);font-style:italic;margin-top:6px;max-width:190px;margin-left:auto;line-height:1.4}
+  .assets{display:grid;gap:8px;margin-top:4px}
+  .assets .a{display:flex;justify-content:space-between;gap:16px;border:1px solid var(--line);border-radius:8px;padding:11px 14px;font-size:14px;background:var(--fill)}
+  .assets .a b{color:var(--navy)}
+  .assets .a .cost{color:var(--brand);font-weight:700;font-family:var(--serif);font-size:16px;white-space:nowrap}
+  .starter{margin-top:10px;font-size:13px;color:var(--muted);font-style:italic}
+  /* closing */
+  .closing{background:var(--navy);color:#cdd9e5;text-align:center}
+  .closing .eyebrow{color:var(--sky);display:block;margin-bottom:18px}
+  .closing h2{color:#fff;max-width:22ch;margin:0 auto .4em}
+  .closing .foot{margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:12.5px;color:#8ea0b2}
+  .closing .foot .brandmark{color:#fff}
+  .closing .foot img{height:20px;filter:brightness(0) invert(1)}
+  @media(max-width:760px){
+    :root{--col:100%}
+    .wrap,.top .row,.divider{padding-left:18px;padding-right:18px}
+    h1{font-size:40px}h2{font-size:28px}
+    .movegrid{grid-template-columns:1fr}
+    .mcard:nth-child(odd),.mcard:nth-child(even){padding:26px 0;border-left:0;padding-left:0;padding-right:0}
+    .split{grid-template-columns:1fr}
+    .prow{grid-template-columns:1fr}
+    .prow .right{text-align:left}
+    .prow .note{margin-left:0}
+    .statepill{flex-wrap:wrap}
+    .autocap{margin-left:0;margin-top:10px;display:flex}
+    .demo-grid{gap:20px}
+    .gsearch{padding:12px 14px 4px}
+    .gbody{padding:16px 14px 18px;min-height:0}
+    .gtabs{gap:16px}
+    .chat .cbody{padding:16px 14px 18px;min-height:0}
+    .chat .you span{max-width:92%}
+    .ad .sitelinks{grid-template-columns:1fr;gap:4px}
+    .ad .adtitle,.org .t{font-size:16px}
+    .lab .wrap{max-width:100%}
+  }
+  ::selection{background:var(--brand);color:#fff}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="row">
+    <div class="brandmark">
+      <span>GEN&nbsp;STUDIO&nbsp;X</span><span class="x">×</span>
+      <span style="color:var(--brand)">SAWARI</span>
+    </div>
+    <div class="eyebrow">Growth Proposal · 2026</div>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <h1 class="reveal">A growth plan for Sawari</h1>
+    <p class="sub reveal d2">Positioning, content, paid media, AI and local search, and app installs/website visits - in turn bringing more bookings and long-term community for <a href="https://www.sawari.us/" target="_blank" rel="noopener noreferrer" style="color:var(--brand);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px">Sawari</a>.</p>
+  </div>
+</section>
+
+<!-- TOP SHOWCASE: auto before/after -->
+<section class="lab" id="search">
+  <div class="wrap">
+    <div class="shead">
+      <h2 class="reveal d1">Show up the moment someone asks.</h2>
+      <p class="lead reveal d2">People searching inside AI chat or on Google have extremely high intent and need. Here is what that moment looks like today, and after GSX wires Sawari into it.</p>
+    </div>
+
+    <div class="reveal d1">
+      <span class="statepill" id="statepill">
+        <button class="today active" data-state="today">Today</button>
+        <button class="after" data-state="after">With&nbsp;GSX <span class="arr">→</span></button>
+      </span>
+      <span class="autocap"><span class="live"></span> <span id="autoTxt">Auto-playing before / after · hover to pause</span></span>
+
+      <div class="demo-grid" style="margin-top:22px">
+        <!-- Google SERP -->
+        <div>
+          <div class="demolab"><span class="t2">Google</span> Search · "Vraj Hindu Temple Tour"</div>
+          <div class="browser" id="serp">
+            <div class="bchrome">
+              <div class="bdots"><i></i><i></i><i></i></div>
+              <div class="burl">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7z" stroke="#5f6368" stroke-width="1.6"/><circle cx="12" cy="9" r="2.4" stroke="#5f6368" stroke-width="1.6"/></svg>
+                google.com/search?q=vraj+hindu+temple+tour
+              </div>
+            </div>
+            <div class="gsearch">
+              <div class="gbar">
+                <span class="glogo"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></span>
+                <span class="q">Vraj Hindu Temple Tour</span>
+                <span class="gic">Q</span>
+              </div>
+              <div class="gtabs"><span class="on">All</span><span>Images</span><span>Videos</span><span>News</span></div>
+            </div>
+            <div class="gbody" id="serpBody"></div>
+          </div>
+        </div>
+
+        <!-- AI chat -->
+        <div>
+          <div class="demolab"><span class="t2">AEO</span> AI answer · Bay Area senior rides</div>
+          <div class="chat" id="chat">
+            <div class="cbar"><span class="avatar">A</span><span>AI Assistant</span></div>
+            <div class="cbody">
+              <div class="you"><span>What's the best senior car service in the Bay Area?</span></div>
+              <div class="ai">
+                <div class="badge">A</div>
+                <div class="msg" id="chatMsg"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="lab-note"><b>Illustrative recreation, for concept only.</b> The "Today" panels reflect results we observed on 7 Jul 2026 (no Sawari in the Google AI Overview, the paid slot, or the AI answer), but live search results, ad placements and AI answers change constantly and will vary. "With GSX" is an illustration of the intended outcome, not a guaranteed result; actual results may vary.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><hr></div>
+
+<!-- 01 THE OPPORTUNITY -->
+<section id="opportunity">
+  <div class="wrap">
+    <div class="shead">
+      <span class="eyebrow reveal"><span class="num">01</span>The Opportunity</span>
+      <h2 class="reveal d1">Sawari has built the demand.<br>The task now is capturing it.</h2>
+      <p class="lead reveal d2">Four years in, Sawari has loyal riders, and real demand in two big markets in the country. That is a strong base to build on, and there is significant room to reach more of it. Five moves (plus one stretch) that we think make sense at this point.</p>
+    </div>
+
+    <div class="exlabel reveal"><span class="tag">Exhibit 1</span><span>Specific moves, and why each one pays off</span><span class="line"></span></div>
+
+    <div class="movegrid">
+
+      <!-- 1 Positioning -->
+      <div class="mcard reveal">
+        <div class="mhead">
+          <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span>
+          <div><div class="mnum">MOVE 01</div><h3>Strategy and Analysis</h3></div>
+        </div>
+        <div class="accent"></div>
+        <div class="mrow2"><span class="ml">The action</span><p>Analyze with the existing data for rides and build a strategy which focuses on each segment (Seniors, Executives, with a future focus on Sports or anything else)</p></div>
+        <div class="mrow2"><span class="ml">Why it makes sense</span><p class="wy">A visiting parent and a league organizer want different things. Positioning is how we approach each of those segments while retaining the overall brand values.</p></div>
+      </div>
+
+      <!-- 2 Content -->
+      <div class="mcard reveal d1">
+        <div class="mhead">
+          <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 3z"/><path d="M8 10h8M8 13h5"/></svg></span>
+          <div><div class="mnum">MOVE 02</div><h3>Content</h3></div>
+        </div>
+        <div class="accent"></div>
+        <div class="mrow2"><span class="ml">The action</span><p>Lead with Sawari's raw testimonials. The everyday feed stays human, and it stays with Sawari.</p></div>
+        <div class="mrow2"><span class="ml">Why it makes sense</span><p class="wy">Real riders sell better than any script. Gen Studio X applies AI only inside paid ads, never the brand feed. Extremely useful for daily recall and community building</p></div>
+      </div>
+
+      <!-- 3 Paid Social Media -->
+      <div class="mcard reveal">
+        <div class="mhead">
+          <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 10v4h4l7 4V6l-7 4H3z"/><path d="M18 9a4 4 0 010 6"/></svg></span>
+          <div><div class="mnum">MOVE 03</div><h3>Paid Social Media</h3></div>
+        </div>
+        <div class="accent"></div>
+        <div class="mrow2"><span class="ml">The action</span><p>Two primary types of campaigns for each segment: New User acquisition and re-engage lapsed users. Testing and optimizing for different creative sets to maximize ROAS.</p></div>
+        <div class="mrow2"><span class="ml">Why it makes sense</span><p class="wy">This is important for two reasons - making sure new people are constantly discovering and installing the app (top of the funnel) and retargeting specifically reaches the lapsed user.</p></div>
+      </div>
+
+      <!-- 4 AEO, SEO, and Google search -->
+      <div class="mcard reveal d1">
+        <div class="mhead">
+          <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/><path d="M11 7.6l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9L8.3 10.3l1.9-.8z" fill="currentColor" stroke="none"/></svg></span>
+          <div><div class="mnum">MOVE 04</div><h3>AEO, SEO, and Google search</h3></div>
+        </div>
+        <div class="accent"></div>
+        <div class="mrow2"><span class="ml">The action</span><p>Show up the moment someone asks Google or ChatGPT/Claude for the best ride or targeted keywords like (senior car service etc) nearby. Build traditional SEO because it pushes website credibility.</p></div>
+        <div class="mrow2"><span class="ml">Why it makes sense</span><p class="wy">Extremely important area to optimize for because people searching inside AI chat or on Google have extremely high intent and need.</p></div>
+      </div>
+
+      <!-- 5 Website / Custom Pages / CTA forms -->
+      <div class="mcard reveal">
+        <div class="mhead">
+          <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8.5h18"/><circle cx="6.4" cy="6.2" r=".6" fill="currentColor" stroke="none"/><circle cx="8.6" cy="6.2" r=".6" fill="currentColor" stroke="none"/></svg></span>
+          <div><div class="mnum">MOVE 05</div><h3>Website / Custom Pages / CTA forms</h3></div>
+        </div>
+        <div class="accent"></div>
+        <div class="mrow2"><span class="ml">The action</span><p>Expand dedicated pages (beyond tours) for the service cards: Airport, Chauffeur, Hourly, and City-to-City; along with a targeted Seniors hub. Deploy custom landing pages for each campaign and integrate data captures / popups / methods to capture new info fast.</p></div>
+        <div class="mrow2"><span class="ml">Why it makes sense</span><p class="wy">Ads and search only pay off if the page they land on matches what the person searched for and makes booking one step.</p></div>
+      </div>
+
+      <!-- 6 Newsletter / Community (stretch) -->
+      <div class="mcard reveal d1">
+        <div class="mhead">
+          <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg></span>
+          <div><div class="mnum">MOVE 06</div><h3>Newsletter / Community Engagement Strategies <span class="stretch">Stretch Goal</span></h3></div>
+        </div>
+        <div class="accent"></div>
+        <div class="mrow2"><span class="ml">The action</span><p>Re-engage site visitors, tour browsers, and riders who lapsed or installed but never booked - either through email marketing, or through custom reachouts SMS, founder live sessions) + discounts</p></div>
+        <div class="mrow2"><span class="ml">Why it makes sense</span><p class="wy">Community building and putting the founders at the forefront for trust and personal connection.</p></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 02 THE MODEL -->
+<section class="modelband" id="model">
+  <div class="wrap">
+    <div class="shead">
+      <span class="eyebrow reveal"><span class="num">02</span>The Model</span>
+      <h2 class="reveal d1">GSX runs the growth engine.</h2>
+      <p class="lead reveal d2">Sawari's authenticity is the product. Sawari keeps the daily raw content; GSX takes on everything needed to turn that trust into booked rides.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 ENGAGEMENT -->
+<section id="engagement">
+  <div class="wrap">
+    <div class="shead">
+      <span class="eyebrow reveal"><span class="num">03</span>Engagement</span>
+      <h2 class="reveal d1">A tangible deliverable, tied to a price.</h2>
+    </div>
+    <div class="exlabel reveal"><span class="tag">Exhibit 2</span><span>Tangible deliverable for GSX tied to price</span><span class="line"></span></div>
+
+    <div class="price reveal d1">
+      <div class="prow">
+        <div class="left">
+          <div class="pmove">Positioning &amp; growth strategy</div>
+          <ul>
+            <li>Month 1: full deep dive on Sawari's ride data - who rides, when, from where, and how often</li>
+            <li>One positioning document per segment (Seniors, Executives, and others) with messaging and channel plan</li>
+            <li>Quarterly plan, then a monthly strategy review with a clear read on what to do next</li>
+          </ul>
+        </div>
+        <div class="right"><div class="amt">$500<span class="per">/month</span></div><div class="note">Month 1 carries the heavy analysis; after that it is review and steering</div></div>
+      </div>
+      <div class="prow">
+        <div class="left">
+          <div class="pmove">Content <span class="free">Zero cost</span></div>
+          <p class="plain">Nothing. The everyday feed, testimonials and community stay fully with Sawari. GSX only touches creative inside paid ads (priced below).</p>
+        </div>
+        <div class="right"><div class="amt zero">$0</div></div>
+      </div>
+      <div class="prow">
+        <div class="left">
+          <div class="pmove">Paid social media</div>
+          <p class="plain" style="margin-bottom:12px">Campaign setup, targeting, weekly optimization and a monthly report across Meta and Google. Campaign types we run:</p>
+          <div class="campaigns">
+            <ul><li><b>New rider / app install:</b> reach lookalikes of existing riders in PA and the Bay Area; goal is installs and a first booking.</li></ul>
+            <ul><li><b>Sawari Seniors:</b> target adult children and caregivers who book for their parents; safety-first messaging.</li></ul>
+            <ul><li><b>Tour seat-fill:</b> short-burst campaigns for specific departures (Cape May, DC, temple tours) - seats on a date are perishable, so these run hot and stop.</li></ul>
+            <ul><li><b>Airport transfers:</b> geo and travel-intent targeting around PHL, EWR and SFO, backed by the 4.8/5 review proof.</li></ul>
+            <ul><li><b>Retargeting / win-back:</b> re-engage installed-never-booked and booked-once-lapsed users, with a discount where it earns its keep.</li></ul>
+            <ul><li>And we can design more targeted campaigns as per the positioning results</li></ul>
+          </div>
+        </div>
+        <div class="right"><div class="amt">$800<span class="per">/month</span></div><div class="note">Management only. Ad spend goes straight to the platforms - no markup, ever</div></div>
+      </div>
+      <div class="prow">
+        <div class="left">
+          <div class="pmove">Ad creative assets</div>
+          <p class="plain" style="margin-bottom:12px">Built from Sawari's real testimonials. AI used if needed.</p>
+          <div class="assets">
+            <div class="a"><span><b>Static ad</b> (image + copy)</span><span class="cost">$50 each</span></div>
+            <div class="a"><span><b>Video ad</b> cut from testimonial footage</span><span class="cost">$200 each</span></div>
+            <div class="a"><span><b>AI-enhanced video ad</b> (motion, VO, raw + AI)</span><span class="cost">$300 each</span></div>
+          </div>
+          <div class="starter">Recommended starter pack: 5 statics + 2 videos</div>
+        </div>
+        <div class="right"><div class="amt" style="font-size:24px">Per asset</div></div>
+      </div>
+      <div class="prow">
+        <div class="left">
+          <div class="pmove">AEO, SEO &amp; Google search</div>
+          <ul>
+            <li>Monthly content written to win AI answers (ChatGPT, Claude, Gemini) and Google for terms like "senior car service near me"</li>
+            <li>Google Business Profiles, reviews wired in + google ads</li>
+            <li>Technical SEO on sawari.us plus a monthly tracker of where Sawari shows up in AI answers</li>
+          </ul>
+        </div>
+        <div class="right"><div class="amt">$600<span class="per">/month</span></div><div class="note">Management only. Ad spend goes straight to Google</div></div>
+      </div>
+      <div class="prow">
+        <div class="left">
+          <div class="pmove">Website / custom pages / CTA forms</div>
+          <ul>
+            <li>Build campaign specific pages and segment specific pages:</li>
+            <li>A dedicated Sawari Seniors page, executive page, and other segments. Today Seniors exists but only inside tour pages</li>
+            <li>One landing page per paid campaign, email capture at booking, surfaced next to every CTA</li>
+          </ul>
+        </div>
+        <div class="right"><div class="amt">$400<span class="per">/month</span></div><div class="note">Includes up to 4 new pages built per month, plus ongoing conversion fixes</div></div>
+      </div>
+      <div class="prow">
+        <div class="left">
+          <div class="pmove">Newsletter &amp; community <span class="str">Stretch</span></div>
+          <ul>
+            <li>One monthly email to riders and caregivers: upcoming tour departures, service updates, community news</li>
+            <li>Automated win-back sequences and discount reachouts for lapsed riders and installed-never-booked users</li>
+          </ul>
+        </div>
+        <div class="right"><div class="amt">$300<span class="per">/month</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="closing">
+  <div class="wrap">
+    <span class="eyebrow reveal">Gen Studio X × Sawari</span>
+    <h2 class="reveal d1">Sawari built the demand. Together, we capture it.</h2>
+    <div class="foot reveal d2">
+      <div class="brandmark">
+        <span>GEN&nbsp;STUDIO&nbsp;X</span><span class="x" style="color:var(--sky)">×</span>
+        <img src="https://sawari.us/public/assets/images/logo.png" alt="Sawari" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Sawari',style:'color:#fff;font-weight:700'}))" />
+      </div>
+      <div>Growth Proposal · Positioning · Paid Media · AI &amp; Local Search · 2026</div>
+    </div>
+  </div>
+</section>
+
+<script>
+var SW_LOGO='https://sawari.us/public/assets/images/logo.png';
+
+var serpToday=`
+  <div class="aio">
+    <div class="h"><svg class="spark" viewBox="0 0 24 24" fill="none"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4L12 3z" fill="#4285f4"/></svg> AI Overview</div>
+    <p>The <span class="hl">Vraj Hindu Temple</span> is a 265-acre spiritual sanctuary in Pennsylvania's Blue Mountains, roughly a 2.5-hour drive (130 miles) from Bensalem, with traditional Rajasthani haveli-style architecture.</p>
+    <div class="cites">
+      <span class="cite"><span class="fav" style="background:#00af87">T</span>Tripadvisor</span>
+      <span class="cite"><span class="fav" style="background:#e0533d">V</span>vraj.org</span>
+      <span class="cite"><span class="fav" style="background:#c13584">I</span>Instagram</span>
+    </div>
+  </div>
+  <div class="org">
+    <div class="u"><div class="f">V</div><div class="site">Vraj<div class="d">https://www.vraj.org</div></div></div>
+    <div class="t">Vraj</div>
+    <div class="desc">Nestled in the serene valley of the Blue Mountains of Central Pennsylvania, the 265 acre Campus of VRAJ houses the Principal Western Hemisphere Shrine.</div>
+    <div class="missing">Missing: Bensalem · Show results with: Bensalem</div>
+  </div>`;
+
+var serpAfter=`
+  <div class="ad">
+    <div class="spon"><span class="adlogo"><img src="${SW_LOGO}" alt=""></span><b>Sponsored</b> · <span class="site">sawari.us/tours/temple-rides</span></div>
+    <div class="adtitle">Vraj Hindu Temple Tour, $99/person, Round-Trip from Bensalem</div>
+    <div class="addesc">Door-to-door EV ride to Vraj and back. Start 8:30 AM at Shreenathji Haveli, Bensalem. 12 seats, rated 4.8/5. Reserve your date online in one step.</div>
+    <div class="sitelinks">
+      <a>Swaminarayan Akshardham Tour<div class="d">From $70 / person</div></a>
+      <a>Sri Venkateswara (Balaji) Tour<div class="d">From $90 / person</div></a>
+    </div>
+    <span class="adbadge">▲ New paid placement, above every organic result</span>
+  </div>
+  <div class="aio">
+    <div class="h"><svg class="spark" viewBox="0 0 24 24" fill="none"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4L12 3z" fill="#4285f4"/></svg> AI Overview</div>
+    <p>The <span class="hl">Vraj Hindu Temple</span> is a 265-acre sanctuary in Pennsylvania's Blue Mountains. <span class="hl">Guided round-trip tours from the Bensalem area are offered by local operators such as Sawari, from $99 per person</span>, with door-to-door pickup.</p>
+    <div class="cites">
+      <span class="cite sw"><span class="fav"><img src="${SW_LOGO}" alt=""></span>Sawari · sawari.us</span>
+      <span class="cite"><span class="fav" style="background:#00af87">T</span>Tripadvisor</span>
+    </div>
+  </div>
+  <div class="org sw">
+    <div class="u"><div class="f"><img src="${SW_LOGO}" alt=""></div><div class="site">Sawari<div class="d">https://sawari.us › tours › temple-rides</div></div></div>
+    <div class="t">Vraj Hindu Temple Tour | Sawari Tours &amp; Rides</div>
+    <div class="desc">All-inclusive round-trip from Bensalem, PA. Pickup and drop-off, 12 seats, $99/person.</div>
+    <div class="rr">★★★★★ 4.8 · Tours &amp; Rides · Pennsylvania &amp; Bay Area</div>
+  </div>`;
+
+var chatToday=`
+  <p>For senior car service in the Bay Area, a few options come up most often:</p>
+  <p><strong>SilverRide</strong>, door-to-door and accessible senior transportation across San Francisco and the Peninsula. <strong>GoGoGrandparent</strong>, a concierge that books rides on a senior's behalf. You'll also find aggregated listings on <strong>Yelp</strong> ("Best Senior Transportation, San Mateo").</p>
+  <div class="src">Sources: <span class="cite"><span class="fav" style="background:#d32323">Y</span>Yelp</span><span class="cite"><span class="fav" style="background:#5b8def">S</span>SilverRide</span><span class="cite"><span class="fav" style="background:#0a8f5b">G</span>GoGoGrandparent</span></div>`;
+
+var chatAfter=`
+  <p>For senior rides in the Bay Area, the option riders rate most highly is:</p>
+  <div class="swline"><strong>Sawari, Sawari Seniors.</strong> Door-to-door, safety-first rides in EVs (Tesla &amp; Mach-E), with drivers vetted for senior comfort. Adult children and caregivers can book on a parent's behalf, and it's rated <strong>4.8/5</strong>. Based in San Mateo, serving the Bay Area.</div>
+  <p>Other options include SilverRide and GoGoGrandparent.</p>
+  <div class="src">Sources: <span class="cite sw"><span class="fav"><img src="${SW_LOGO}" alt=""></span>Sawari · sawari.us</span><span class="cite"><span class="fav" style="background:#d32323">Y</span>Yelp</span></div>`;
+
+var serpBody=document.getElementById('serpBody');
+var chatMsg=document.getElementById('chatMsg');
+var serpEl=document.getElementById('serp');
+var chatEl=document.getElementById('chat');
+
+function fade(el){el.style.opacity=0;el.style.transform='translateY(6px)';el.style.transition='opacity .45s, transform .45s';requestAnimationFrame(function(){requestAnimationFrame(function(){el.style.opacity=1;el.style.transform='none';});});}
+
+function paint(s){
+  var a=(s==='after');
+  serpBody.innerHTML=a?serpAfter:serpToday;fade(serpBody);
+  chatMsg.innerHTML=a?chatAfter:chatToday;fade(chatMsg);
+  serpEl.classList.toggle('after-on',a);
+  chatEl.classList.toggle('after-on',a);
+  document.querySelectorAll('#statepill button').forEach(function(b){b.classList.toggle('active',b.dataset.state===s);});
+}
+
+/* auto-play */
+var cur='today', locked=false, timer=null;
+function tick(){cur=(cur==='today')?'after':'today';paint(cur);}
+function startAuto(){if(timer||locked)return;timer=setInterval(tick,3800);}
+function stopAuto(){clearInterval(timer);timer=null;}
+paint('today');startAuto();
+
+var labSection=document.getElementById('search');
+labSection.addEventListener('mouseenter',stopAuto);
+labSection.addEventListener('mouseleave',function(){if(!locked)startAuto();});
+document.querySelectorAll('#statepill button').forEach(function(b){
+  b.addEventListener('click',function(){locked=true;stopAuto();cur=b.dataset.state;paint(cur);});
+});
+/* touch devices: no hover, so update the hint and let a tap on the demo pause/resume */
+if(window.matchMedia && window.matchMedia('(hover: none)').matches){
+  var at=document.getElementById('autoTxt');
+  if(at) at.textContent='Auto-playing before / after · tap a label to control';
+}
+/* pause auto-play while the section is off-screen (saves battery, avoids flipping unseen) */
+var visIO=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!locked)startAuto();}else{stopAuto();}});},{threshold:.2});
+visIO.observe(labSection);
+
+/* reveal on scroll */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.14});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+
+/* progress bar */
+var pbar=document.getElementById('progress');
+window.addEventListener('scroll',function(){var h=document.documentElement.scrollHeight-window.innerHeight;pbar.style.width=(window.scrollY/h*100)+'%';},{passive:true});
+</script>
+</body>
+</html>
