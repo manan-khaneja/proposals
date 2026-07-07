@@ -33,6 +33,7 @@
     margin:0;background:var(--paper);color:var(--ink);
     font-family:var(--sans);font-size:17px;line-height:1.62;
     -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    overflow-x:hidden;
   }
   .wrap{max-width:var(--col);margin:0 auto;padding:0 30px}
   h1,h2,h3,h4.serif{font-family:var(--serif);color:var(--navy);font-optical-sizing:auto;font-weight:600;letter-spacing:-.012em}
@@ -82,7 +83,7 @@
   .autocap{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;color:#8ea0b2;letter-spacing:.04em;margin-left:14px}
   .autocap .live{width:7px;height:7px;border-radius:50%;background:var(--sky);box-shadow:0 0 0 0 rgba(57,167,244,.6);animation:pulse 2s infinite}
   @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(57,167,244,.55)}70%{box-shadow:0 0 0 7px rgba(57,167,244,0)}100%{box-shadow:0 0 0 0 rgba(57,167,244,0)}}
-  .demo-grid{display:grid;grid-template-columns:1fr;gap:26px;align-items:start}
+  .demo-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;align-items:start}
   .demolab{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:#8ea0b2;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:10px}
   .demolab .t2{background:var(--sky);color:var(--navy);padding:2px 7px;border-radius:3px;font-size:10px}
   .browser,.chat{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 30px 70px -34px rgba(0,0,0,.7);color:#202124;font-size:13.5px;line-height:1.45;transition:box-shadow .5s}
@@ -91,12 +92,12 @@
   .bdots{display:flex;gap:6px}
   .bdots i{width:10px;height:10px;border-radius:50%;display:block}
   .bdots i:nth-child(1){background:#ff5f57}.bdots i:nth-child(2){background:#febc2e}.bdots i:nth-child(3){background:#28c840}
-  .burl{flex:1;background:#fff;border:1px solid #e3e6e8;border-radius:100px;padding:5px 12px;font-size:11.5px;color:#5f6368;font-family:var(--sans);display:flex;align-items:center;gap:7px;overflow:hidden;white-space:nowrap}
+  .burl{flex:1;min-width:0;background:#fff;border:1px solid #e3e6e8;border-radius:100px;padding:5px 12px;font-size:11.5px;color:#5f6368;font-family:var(--sans);display:flex;align-items:center;gap:7px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
   .gsearch{padding:15px 18px 4px}
   .gbar{display:flex;align-items:center;gap:11px;border:1px solid #dfe1e5;border-radius:100px;padding:8px 14px;box-shadow:0 1px 6px rgba(32,33,36,.08)}
   .glogo{font-family:var(--sans);font-weight:500;font-size:16px;letter-spacing:-.4px}
   .glogo b:nth-child(1){color:#4285f4}.glogo b:nth-child(2){color:#ea4335}.glogo b:nth-child(3){color:#fbbc05}.glogo b:nth-child(4){color:#4285f4}.glogo b:nth-child(5){color:#34a853}.glogo b:nth-child(6){color:#ea4335}
-  .gbar .q{flex:1;color:#202124;font-size:13.5px}
+  .gbar .q{flex:1;min-width:0;color:#202124;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .gbar .gic{color:#4285f4;font-weight:700}
   .gtabs{display:flex;gap:20px;padding:12px 18px 0;font-size:12px;color:#5f6368;border-bottom:1px solid #ebebeb}
   .gtabs span{padding-bottom:10px}
@@ -173,6 +174,10 @@
   .ml{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);font-weight:700;margin-bottom:5px}
   .mcard p{font-size:14.5px;color:#33424e;margin:0;line-height:1.55}
   .mcard p.wy{color:var(--muted)}
+  .mcard ul{margin:0;padding:0;list-style:none}
+  .mcard ul li{position:relative;padding:0 0 6px 16px;font-size:14.5px;color:#33424e;line-height:1.5}
+  .mcard ul li:last-child{padding-bottom:0}
+  .mcard ul li:before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--brand)}
   /* model */
   .modelband{background:var(--fill)}
   .split{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;margin-top:8px}
@@ -198,8 +203,8 @@
   .prow .campaigns{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px;margin-top:6px}
   @media(max-width:640px){.prow .campaigns{grid-template-columns:1fr}}
   .prow .right{text-align:right;min-width:150px}
-  .prow .amt{font-family:var(--serif);font-size:30px;color:var(--navy);font-weight:600;white-space:nowrap}
-  .prow .amt .per{font-family:var(--sans);font-size:14px;color:var(--muted);font-weight:500}
+  .prow .amt{font-family:var(--serif);font-size:16px;color:var(--navy);font-weight:600;white-space:nowrap}
+  .prow .amt .per{font-family:var(--sans);font-size:16px;color:var(--muted);font-weight:500}
   .prow .amt.zero{color:var(--teal)}
   .prow .note{font-size:12.5px;color:var(--muted);font-style:italic;margin-top:6px;max-width:190px;margin-left:auto;line-height:1.4}
   .assets{display:grid;gap:8px;margin-top:4px}
@@ -342,8 +347,8 @@
           <div><div class="mnum">MOVE 01</div><h3>Strategy and Analysis</h3></div>
         </div>
         <div class="accent"></div>
-        <div class="mrow2"><span class="ml">The action</span><p>Analyze with the existing data for rides and build a strategy which focuses on each segment (Seniors, Executives, with a future focus on Sports or anything else)</p></div>
-        <div class="mrow2"><span class="ml">Why it makes sense</span><p class="wy">A visiting parent and a league organizer want different things. Positioning is how we approach each of those segments while retaining the overall brand values.</p></div>
+        <div class="mrow2"><span class="ml">The action</span><ul><li>Dig into the existing ride data, who rides, when, and from where.</li><li>Build a strategy per segment: Seniors, Executives, later Sports or whatever fits.</li></ul></div>
+        <div class="mrow2"><span class="ml">Why it makes sense</span><p class="wy">A visiting parent and a league organizer want different things. Positioning meets each segment where they are, without losing the brand.</p></div>
       </div>
 
       <!-- 2 Content -->
@@ -353,8 +358,8 @@
           <div><div class="mnum">MOVE 02</div><h3>Content</h3></div>
         </div>
         <div class="accent"></div>
-        <div class="mrow2"><span class="ml">The action</span><p>Lead with Sawari's raw testimonials. The everyday feed stays human, and it stays with Sawari.</p></div>
-        <div class="mrow2"><span class="ml">Why it makes sense</span><p class="wy">Real riders sell better than any script. Gen Studio X applies AI only inside paid ads, never the brand feed. Extremely useful for daily recall and community building</p></div>
+        <div class="mrow2"><span class="ml">The action</span><ul><li>Lead with Sawari's raw testimonials.</li><li>The everyday feed stays human, and stays with Sawari.</li></ul></div>
+        <div class="mrow2"><span class="ml">Why it makes sense</span><p class="wy">Real riders sell better than any script. AI stays inside paid ads only, never the feed, great for daily recall and community.</p></div>
       </div>
 
       <!-- 3 Paid Social Media -->
@@ -364,8 +369,8 @@
           <div><div class="mnum">MOVE 03</div><h3>Paid Social Media</h3></div>
         </div>
         <div class="accent"></div>
-        <div class="mrow2"><span class="ml">The action</span><p>Two primary types of campaigns for each segment: New User acquisition and re-engage lapsed users. Testing and optimizing for different creative sets to maximize ROAS.</p></div>
-        <div class="mrow2"><span class="ml">Why it makes sense</span><p class="wy">This is important for two reasons - making sure new people are constantly discovering and installing the app (top of the funnel) and retargeting specifically reaches the lapsed user.</p></div>
+        <div class="mrow2"><span class="ml">The action</span><ul><li>Two campaign types per segment: acquire new users, win back lapsed ones.</li><li>Test and optimize creative sets to maximize ROAS.</li></ul></div>
+        <div class="mrow2"><span class="ml">Why it makes sense</span><p class="wy">It keeps new people discovering and installing the app, while retargeting brings the lapsed rider back.</p></div>
       </div>
 
       <!-- 4 AEO, SEO, and Google search -->
@@ -375,8 +380,8 @@
           <div><div class="mnum">MOVE 04</div><h3>AEO, SEO, and Google search</h3></div>
         </div>
         <div class="accent"></div>
-        <div class="mrow2"><span class="ml">The action</span><p>Show up the moment someone asks Google or ChatGPT/Claude for the best ride or targeted keywords like (senior car service etc) nearby. Build traditional SEO because it pushes website credibility.</p></div>
-        <div class="mrow2"><span class="ml">Why it makes sense</span><p class="wy">Extremely important area to optimize for because people searching inside AI chat or on Google have extremely high intent and need.</p></div>
+        <div class="mrow2"><span class="ml">The action</span><ul><li>Show up the moment someone asks Google or ChatGPT/Claude for the best ride, or terms like "senior car service near me."</li><li>Build traditional SEO to push website credibility.</li></ul></div>
+        <div class="mrow2"><span class="ml">Why it makes sense</span><p class="wy">People searching in AI chat or on Google have extremely high intent and need.</p></div>
       </div>
 
       <!-- 5 Website / Custom Pages / CTA forms -->
@@ -386,19 +391,19 @@
           <div><div class="mnum">MOVE 05</div><h3>Website / Custom Pages / CTA forms</h3></div>
         </div>
         <div class="accent"></div>
-        <div class="mrow2"><span class="ml">The action</span><p>Expand dedicated pages (beyond tours) for the service cards: Airport, Chauffeur, Hourly, and City-to-City; along with a targeted Seniors hub. Deploy custom landing pages for each campaign and integrate data captures / popups / methods to capture new info fast.</p></div>
-        <div class="mrow2"><span class="ml">Why it makes sense</span><p class="wy">Ads and search only pay off if the page they land on matches what the person searched for and makes booking one step.</p></div>
+        <div class="mrow2"><span class="ml">The action</span><ul><li>Dedicated pages beyond tours: Airport, Chauffeur, Hourly, City-to-City, plus a Seniors hub.</li><li>Campaign landing pages with fast data capture, forms and popups.</li></ul></div>
+        <div class="mrow2"><span class="ml">Why it makes sense</span><p class="wy">Ads and search only pay off if the page matches what the person searched for and makes booking one step.</p></div>
       </div>
 
       <!-- 6 Newsletter / Community (stretch) -->
       <div class="mcard reveal d1">
         <div class="mhead">
           <span class="micon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg></span>
-          <div><div class="mnum">MOVE 06</div><h3>Newsletter / Community Engagement Strategies <span class="stretch">Stretch Goal</span></h3></div>
+          <div><div class="mnum">MOVE 06</div><h3>Newsletter / Community Engagement <span class="stretch">Stretch Goal</span></h3></div>
         </div>
         <div class="accent"></div>
-        <div class="mrow2"><span class="ml">The action</span><p>Re-engage site visitors, tour browsers, and riders who lapsed or installed but never booked - either through email marketing, or through custom reachouts SMS, founder live sessions) + discounts</p></div>
-        <div class="mrow2"><span class="ml">Why it makes sense</span><p class="wy">Community building and putting the founders at the forefront for trust and personal connection.</p></div>
+        <div class="mrow2"><span class="ml">The action</span><ul><li>Re-engage visitors, tour browsers, and lapsed or installed-never-booked riders.</li><li>Email, SMS, founder live sessions, and a discount where it helps.</li></ul></div>
+        <div class="mrow2"><span class="ml">Why it makes sense</span><p class="wy">Community building, with the founders up front for trust and personal connection.</p></div>
       </div>
 
     </div>
@@ -439,6 +444,17 @@
       </div>
       <div class="prow">
         <div class="left">
+          <div class="pmove">AEO, SEO &amp; Google search</div>
+          <ul>
+            <li>Monthly content written to win AI answers (ChatGPT, Claude, Gemini) and Google for terms like "senior car service near me"</li>
+            <li>Google Business Profiles, reviews wired in + google ads</li>
+            <li>Technical SEO on sawari.us plus a monthly tracker of where Sawari shows up in AI answers</li>
+          </ul>
+        </div>
+        <div class="right"><div class="amt">$600<span class="per">/month</span></div><div class="note">Management only. Ad spend goes straight to Google</div></div>
+      </div>
+      <div class="prow">
+        <div class="left">
           <div class="pmove">Content <span class="free">Zero cost</span></div>
           <p class="plain">Nothing. The everyday feed, testimonials and community stay fully with Sawari. GSX only touches creative inside paid ads (priced below).</p>
         </div>
@@ -447,14 +463,14 @@
       <div class="prow">
         <div class="left">
           <div class="pmove">Paid social media</div>
-          <p class="plain" style="margin-bottom:12px">Campaign setup, targeting, weekly optimization and a monthly report across Meta and Google. Campaign types we run:</p>
+          <p class="plain" style="margin-bottom:12px">Setup, targeting, weekly optimization and a monthly report across Meta and TikTok. Campaigns we run:</p>
           <div class="campaigns">
-            <ul><li><b>New rider / app install:</b> reach lookalikes of existing riders in PA and the Bay Area; goal is installs and a first booking.</li></ul>
-            <ul><li><b>Sawari Seniors:</b> target adult children and caregivers who book for their parents; safety-first messaging.</li></ul>
-            <ul><li><b>Tour seat-fill:</b> short-burst campaigns for specific departures (Cape May, DC, temple tours) - seats on a date are perishable, so these run hot and stop.</li></ul>
-            <ul><li><b>Airport transfers:</b> geo and travel-intent targeting around PHL, EWR and SFO, backed by the 4.8/5 review proof.</li></ul>
-            <ul><li><b>Retargeting / win-back:</b> re-engage installed-never-booked and booked-once-lapsed users, with a discount where it earns its keep.</li></ul>
-            <ul><li>And we can design more targeted campaigns as per the positioning results</li></ul>
+            <ul><li><b>New rider / app install:</b> lookalikes of PA &amp; Bay Area riders; installs and a first booking.</li></ul>
+            <ul><li><b>Sawari Seniors:</b> adult children and caregivers booking for their parents; safety-first.</li></ul>
+            <ul><li><b>Tour seat-fill:</b> short-burst pushes for perishable departures (Cape May, DC, temple tours).</li></ul>
+            <ul><li><b>Airport transfers:</b> travel-intent targeting around PHL, EWR and SFO, backed by 4.8/5 proof.</li></ul>
+            <ul><li><b>Retargeting / win-back:</b> re-engage installed-never-booked and lapsed users with a smart discount.</li></ul>
+            <ul><li><b>More on request:</b> extra targeted campaigns per the positioning results.</li></ul>
           </div>
         </div>
         <div class="right"><div class="amt">$800<span class="per">/month</span></div><div class="note">Management only. Ad spend goes straight to the platforms - no markup, ever</div></div>
@@ -470,18 +486,7 @@
           </div>
           <div class="starter">Recommended starter pack: 5 statics + 2 videos</div>
         </div>
-        <div class="right"><div class="amt" style="font-size:24px">Per asset</div></div>
-      </div>
-      <div class="prow">
-        <div class="left">
-          <div class="pmove">AEO, SEO &amp; Google search</div>
-          <ul>
-            <li>Monthly content written to win AI answers (ChatGPT, Claude, Gemini) and Google for terms like "senior car service near me"</li>
-            <li>Google Business Profiles, reviews wired in + google ads</li>
-            <li>Technical SEO on sawari.us plus a monthly tracker of where Sawari shows up in AI answers</li>
-          </ul>
-        </div>
-        <div class="right"><div class="amt">$600<span class="per">/month</span></div><div class="note">Management only. Ad spend goes straight to Google</div></div>
+        <div class="right"><div class="amt" style="font-size:16px">Per asset</div></div>
       </div>
       <div class="prow">
         <div class="left">
