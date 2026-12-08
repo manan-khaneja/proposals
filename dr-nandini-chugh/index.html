@@ -149,17 +149,12 @@
   ol.types{margin:6px 0 22px;padding-left:24px;max-width:64ch}
   ol.types li{font-size:18px;color:#33424e;margin-bottom:10px;padding-left:6px}
   .vt th.rt,.vt td.rt{white-space:nowrap}
-  .apx{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-top:2px solid var(--navy);font-size:15px}
-  .apx th{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--faint);text-align:left;padding:14px 16px;border-bottom:1px solid var(--line)}
-  .apx td{padding:16px;border-bottom:1px solid var(--line);vertical-align:top}
-  .apx td.t{font-family:var(--serif);font-size:18px;font-weight:600;color:var(--navy);width:220px}
-  .apx{table-layout:fixed}.apx th:first-child{width:220px}
-  .apx .rowx{padding:0 0 4px}
   .sitefoot{border-top:2px solid var(--navy);padding:22px 0 40px}
   @media(max-width:760px){.hero h1 img{width:42px;height:42px}.hero p,ol.types li{font-size:17px}.apx thead{display:none}.apx,.apx tbody,.apx tr,.apx td{display:block}.apx td{border:0;padding:12px 16px 4px}.apx tr{border-bottom:1px solid var(--line);padding-bottom:10px}.apx td.t{width:auto}}
   .hooks{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hook{grid-template-columns:minmax(0,1fr)!important;gap:18px}
-  .hook .ig{max-width:400px;width:100%}
+  .hook .ig{width:100%;max-width:360px}
+  .hook .ig iframe{max-width:100%!important}
   @media(max-width:760px){.hooks{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
@@ -218,15 +213,7 @@
   </div>
 </section>
 
-<section class="aband" id="every-reel">
-  <div class="wrap">
-    <div class="shead"><h2 class="reveal">Appendix: every reel by topic type</h2></div>
-    <table class="apx reveal">
-      <thead><tr><th>Topic type</th><th>Reels, highest lift first</th></tr></thead>
-      <tbody id="apx"></tbody>
-    </table>
-  </div>
-</section>
+
 
 <footer class="sitefoot"><div class="wrap"><div class="brandmark"><img src="glace-logo.png" alt="Glace" /><span>GLACE</span></div></div></footer>
 
@@ -260,21 +247,10 @@ var H=[
 ['One fact every ___ should know',[['DfE5Vp_hMQW','T','"One health fact I wish every girl knew… You\'re probably anaemic. 57% of Indian women are."','(1.3×)']],'"One fact every [group] should know: ___ + a stat."'],
 ['News as a question',[['DeRgJOihbKV','T','"Scientists discovered a new female organ?"','(1.3×)']],'"Did scientists really discover ___?"']
 ];
-var APX=[
-['"Your body secretly…" / research news',[['Dfh9spyyZNg','K','Kamaal: body makes its own cannabis','9.6'],['DeRgJOihbKV','T','Tanaya: new female organ?','1.3']]],
-['Clinic or patient story',[['DfuTxIQySLQ','K','Kamaal: forensic internship','6.5'],['Derk_27BySH','M','Madhavi: 3-year-old + teacher','1.4'],['DfKHNlkTKgh','M','Madhavi: antibiotics for a 20-day-old','1.3'],['DgMhRtqSzZb','M','Madhavi: "ye yahan aake theek ho jaata hai"','1.3'],['Df12V1ITuRO','M','Madhavi: grandmother scolded me','1.2'],['DfT7jOlTNSu','M','Madhavi: nebuliser overdose','1.0']]],
-['Doctor as a person',[['DgUhyz6Bcsn','D','Divya: turning 31','2.5'],['DgZwQDMt6CC','D','Divya: 15 kg postpartum','1.9'],['DgEw_X9SQjy','I','Mitali: officially a doctor','1.8'],['DgW7DE7zpO3','M','Madhavi: preteen phase','1.5'],['DgRtO6KTGBf','M','Madhavi: "jo jhel rahi hun"','1.2'],['DfH8TqDSqtI','M',"Madhavi: trip to naani's house",'1.2'],['DfCFR2-SLv4','I','Mitali: elder daughters','1.0'],['DeggPaCz_E4','M','Madhavi: festivals humour','1.0'],['DePGlTQTSCm','M','Madhavi: "50 seconds"','0.7'],['Dgmz4gnSOW1','M','Madhavi: Sunday mood','0.3']]],
-['Myth-bust',[['DePIL8ShPGZ','T','Tanaya: period remedies tier list','3.2'],['De6JnraPWGR','D','Divya: chai is not cold medicine','2.6'],['Dfl8BWvTE7T','M','Madhavi: winter myths','1.4'],['DfCYe2RzWJW','M','Madhavi: nasal stuffiness','1.2'],['DfyndRny-Fj','I','Mitali: antibiotics series','1.2'],['DfjbD04vQva','D','Divya: festive sweets','1.0'],['DgFhGY_S_3F','M','Madhavi: winter mistakes','1.0'],['Dgo2s33yEzJ','M','Madhavi: breast milk storage','0.9×, 2 days old'],['DfrFZSgzwMc','M','Madhavi: doodh roti','0.6']]],
-["Taboo / women's body",[['De8v1pTyFhc','I','Mitali: educating 13 yo sister','5.6'],['DfUcoucBldX','T','Tanaya: "not about cake"','2.6'],['DfE5Vp_hMQW','T','Tanaya: anaemia, pole dance','1.3'],['De4TxK1BT2l','T',"Tanaya: don't want kids?",'1.0'],['DgP_M8jBqcZ','T','Tanaya: shaving bumps','0.9'],['Dgfc3IQhtrr','T','Tanaya: menopause in India','0.4×, under a week old']]],
-['Exam teaching',[['Df9qT_1yODz','K','Kamaal: midgut rotation with a charger','6.4'],['DfM5vXCzpQe','K','Kamaal: Delayed Diagnosis ep 2','0.7'],['DfFAyuGtox4','K','Kamaal: PSM health programmes','0.7']]],
-['Med-school career',[['Df1hX28BoK9','D','Divya: note to NEET aspirant','5.5'],['DfopKjhvPCb','D','Divya: residency day one','1.0'],['DfHG854vn-2','D','Divya: exam wishes','0.6'],['Df7GY1mS3v3','K','Kamaal: NEET PG mistakes review','0.6']]],
-['Plain explainer',[['DeTg7KHTbmQ','M','Madhavi: why toddlers are difficult','0.9'],['Df6VnMnPE-e','D','Divya: baby sleep is biology','0.9'],['DeWQtbsvw68','D','Divya: snack label checklist','0.9'],['Dfqu9fup-he','D','Divya: air pollution','0.7'],['DgfFyT4SZzR','M','Madhavi: forcing food','0.6'],['Dfy1F_qTOzh','M','Madhavi: sleep and touch','0.6'],['Df7DGtGzDoE','M',"Madhavi: won't drink milk awake",'0.6'],['Deb0UsQzWmf','M','Madhavi: toddler behaviour science','0.5']]]
-];
 document.getElementById('accs').innerHTML=ACC.map(function(a){return '<div class="acc"><div class="h">'+esc(a[0])+'</div><dl><dt>Followers</dt><dd>'+a[1]+'</dd><dt>Reels (60d)</dt><dd>'+a[2]+'</dd><dt>Median views</dt><dd>'+a[3]+'</dd><dt>Median engagement</dt><dd>'+a[4]+'</dd></dl></div>';}).join('');
 document.getElementById('vt').innerHTML=T.map(function(t){return '<tr><td class="t">'+esc(t[1])+'</td><td class="w" data-l="What the hits did that the misses didn\'t">'+esc(t[2])+'</td><td data-l="Copy this">'+lk(t[3])+'</td><td data-l="Avoid this">'+lk(t[4])+'</td></tr>';}).join('');
-document.getElementById('hookgrid').innerHTML=H.map(function(h,i){var q=h[1].map(function(r){return '<a href="'+R+r[0]+'/" target="_blank" rel="noopener">'+esc(r[2])+'</a><span class="n"> '+esc(r[3])+'</span>';}).join(' / ');var f=h[1][0];return '<div class="hook reveal"><div class="ig"><blockquote class="instagram-media" data-instgrm-permalink="'+R+f[0]+'/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style="background:#fff;border:1px solid #e4e8ed;border-radius:12px;margin:0;max-width:540px;min-width:300px;width:100%;padding:0"><a href="'+R+f[0]+'/" target="_blank" rel="noopener" style="display:block;padding:16px;font-size:14px">View this reel on Instagram</a></blockquote></div><div><div class="mnum">'+(i+1)+'</div><h3>'+esc(h[0])+'</h3><span class="ml">Real opening line (lift)</span><p class="ln">'+q+'</p><span class="ml">Template for you</span><p class="tpl">'+esc(h[2])+'</p></div></div>';}).join('');
+document.getElementById('hookgrid').innerHTML=H.map(function(h,i){var q=h[1].map(function(r){return '<a href="'+R+r[0]+'/" target="_blank" rel="noopener">'+esc(r[2])+'</a><span class="n"> '+esc(r[3])+'</span>';}).join(' / ');var f=h[1][0];return '<div class="hook"><div class="ig"><blockquote class="instagram-media" data-instgrm-permalink="'+R+f[0]+'/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style="background:#FFF;border:0;border-radius:3px;box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15);margin:1px;max-width:540px;min-width:326px;padding:0;width:calc(100% - 2px)"><a href="'+R+f[0]+'/" target="_blank" rel="noopener" style="display:block;padding:16px;font-size:14px">View this reel on Instagram</a></blockquote></div><div><div class="mnum">'+(i+1)+'</div><h3>'+esc(h[0])+'</h3><span class="ml">Real opening line (lift)</span><p class="ln">'+q+'</p><span class="ml">Template for you</span><p class="tpl">'+esc(h[2])+'</p></div></div>';}).join('');
 (function(){var e=document.createElement('script');e.async=true;e.src='https://www.instagram.com/embed.js';e.onload=function(){if(window.instgrm)window.instgrm.Embeds.process();};document.body.appendChild(e);})();
-document.getElementById('apx').innerHTML=APX.map(function(a){return '<tr><td class="t">'+esc(a[0])+'</td><td><div class="rowx">'+a[1].map(function(r){var l=r[3].indexOf('×')>-1?r[3].split('×')[0]+'×':r[3]+'×';return tile(r[0],r[1],r[2],l);}).join('')+'</div></td></tr>';}).join('');
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
 document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
 var pbar=document.getElementById('progress');
