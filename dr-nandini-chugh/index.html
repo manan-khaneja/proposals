@@ -32,9 +32,13 @@
   .x{color:var(--faint);font-size:13px;white-space:nowrap}
   .small{font-size:14px;color:var(--muted);margin-top:12px}
   .play{font:600 13px var(--sans);color:#fff;background:var(--navy);border:0;border-radius:100px;padding:8px 14px;cursor:pointer;white-space:nowrap;min-height:36px}
-  .play[aria-expanded=true]{background:var(--brand)}
-  tr.emb td{background:var(--fill);padding:16px}
-  tr.emb .ig{max-width:380px}
+  .sheet{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:16px}
+  .sheet[hidden]{display:none}
+  .sheet-bg{position:absolute;inset:0;background:rgba(11,34,51,.65)}
+  .sheet-box{position:relative;width:min(400px,100%);max-height:calc(100dvh - 32px);overflow-y:auto;background:#fff;border-radius:16px;padding:12px}
+  .sheet-top{display:flex;justify-content:flex-end;margin-bottom:8px}
+  .sheet-close{font:600 14px var(--sans);background:var(--fill);color:var(--navy);border:1px solid var(--line);border-radius:100px;padding:8px 16px;cursor:pointer;min-height:40px}
+  .sheet-box blockquote.instagram-media,.sheet-box iframe.instagram-media{min-width:0!important;max-width:100%!important;width:100%!important;margin:0!important}
   footer{border-top:2px solid var(--navy);padding:20px 0 36px;font-weight:700;font-size:14px;color:var(--navy)}
   footer span{display:inline-flex;align-items:center;gap:8px}footer img{width:24px;height:24px}
   #accounts table{min-width:600px}#topics table{min-width:780px}#topics td.t{min-width:150px}#hooks table{min-width:760px}#apx table{min-width:640px}
@@ -106,6 +110,8 @@
   </div>
 </section>
 
+<div class="sheet" id="sheet" hidden><div class="sheet-bg" data-close></div><div class="sheet-box" role="dialog" aria-modal="true" aria-label="Instagram reel"><div class="sheet-top"><button class="sheet-close" data-close>Close</button></div><div id="sheet-body"></div></div></div>
+
 <footer><div class="wrap"><span><img src="glace-logo.png" alt="" />GLACE</span></div></footer>
 
 <script>
@@ -148,18 +154,16 @@ var APX=[
 
 function lk(x){if(typeof x==='string')return esc(x);return x.map(function(r){return esc(r[2])+L(r[0],r[1])+' <span class="x">('+r[3]+')</span>';}).join('<br>');}
 document.getElementById('vt').innerHTML=T.map(function(t){return '<tr><td class="t">'+esc(t[1])+'</td><td>'+esc(t[2])+'</td><td>'+lk(t[3])+'</td><td>'+lk(t[4])+'</td></tr>';}).join('');
-document.getElementById('hk').innerHTML=H.map(function(h,i){var q=h[1].map(function(r){return L(r[0],r[2])+' <span class="x">'+esc(r[3])+'</span>';}).join(' / ');return '<tr><td>'+(i+1)+'</td><td class="t">'+esc(h[0])+'</td><td>'+q+'</td><td>'+esc(h[2])+'</td><td><button class="play" data-code="'+h[1][0][0]+'" aria-expanded="false">&#9654; Play</button></td></tr>';}).join('');
+document.getElementById('hk').innerHTML=H.map(function(h,i){var q=h[1].map(function(r){return L(r[0],r[2])+' <span class="x">'+esc(r[3])+'</span>';}).join(' / ');return '<tr><td>'+(i+1)+'</td><td class="t">'+esc(h[0])+'</td><td>'+q+'</td><td>'+esc(h[2])+'</td><td><button class="play" data-code="'+h[1][0][0]+'">&#9654; Play</button></td></tr>';}).join('');
 document.getElementById('ap').innerHTML=APX.map(function(a){return '<tr><td class="t">'+esc(a[0])+'</td><td>'+a[1].map(function(r){var v=r[3].indexOf('×')>-1?r[3]:r[3]+'×';return L(r[0],r[2])+' <span class="x">('+v+')</span>';}).join(' · ')+'</td></tr>';}).join('');
 var loaded=false;
 function process(){if(window.instgrm){window.instgrm.Embeds.process();return;}if(loaded)return;loaded=true;var e=document.createElement('script');e.async=true;e.src='https://www.instagram.com/embed.js';document.body.appendChild(e);}
-document.getElementById('hk').addEventListener('click',function(ev){
-  var b=ev.target.closest('.play');if(!b)return;
-  var tr=b.closest('tr'),nx=tr.nextElementSibling;
-  if(nx&&nx.classList.contains('emb')){nx.remove();b.setAttribute('aria-expanded','false');b.innerHTML='&#9654; Play';return;}
-  var c=b.dataset.code,row=document.createElement('tr');row.className='emb';
-  row.innerHTML='<td colspan="5"><div class="ig"><blockquote class="instagram-media" data-instgrm-permalink="'+R+c+'/?utm_source=ig_embed" data-instgrm-version="14" style="background:#fff;border:1px solid #e4e8ed;border-radius:12px;margin:0;max-width:380px;min-width:300px;width:100%;padding:0"><a href="'+R+c+'/" target="_blank" rel="noopener" style="display:block;padding:16px">View this reel on Instagram</a></blockquote></div></td>';
-  tr.after(row);b.setAttribute('aria-expanded','true');b.textContent='Close';process();
-});
+var sheet=document.getElementById('sheet'),body=document.getElementById('sheet-body');
+function openReel(c){body.innerHTML='<blockquote class="instagram-media" data-instgrm-permalink="'+R+c+'/?utm_source=ig_embed" data-instgrm-version="14" style="background:#fff;border:0;margin:0;width:100%;padding:0"><a href="'+R+c+'/" target="_blank" rel="noopener" style="display:block;padding:16px">View this reel on Instagram</a></blockquote>';sheet.hidden=false;document.body.style.overflow='hidden';process();}
+function closeReel(){sheet.hidden=true;body.innerHTML='';document.body.style.overflow='';}
+document.getElementById('hk').addEventListener('click',function(ev){var b=ev.target.closest('.play');if(b)openReel(b.dataset.code);});
+sheet.addEventListener('click',function(ev){if(ev.target.closest('[data-close]'))closeReel();});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&!sheet.hidden)closeReel();});
 })();
 </script>
 </body>
