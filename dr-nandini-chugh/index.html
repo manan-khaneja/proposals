@@ -30,10 +30,6 @@
   td.t{font-weight:600;color:var(--navy)}
   td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   .x{color:var(--faint);font-size:13px;white-space:nowrap}
-  .pill{display:inline-block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding:3px 8px;border-radius:100px;border:1px solid}
-  .Win{color:var(--brand);background:#e6f1f6;border-color:#bcd8e6}
-  .Mixed{color:#56656e;background:#eef1f3;border-color:#d5dce0}
-  .Lose{color:#c4472a;background:#fbece7;border-color:#f0c9bc}
   .small{font-size:14px;color:var(--muted);margin-top:12px}
   .play{font:600 13px var(--sans);color:#fff;background:var(--navy);border:0;border-radius:100px;padding:8px 14px;cursor:pointer;white-space:nowrap;min-height:36px}
   .play[aria-expanded=true]{background:var(--brand)}
@@ -41,7 +37,7 @@
   tr.emb .ig{max-width:380px}
   footer{border-top:2px solid var(--navy);padding:20px 0 36px;font-weight:700;font-size:14px;color:var(--navy)}
   footer span{display:inline-flex;align-items:center;gap:8px}footer img{width:24px;height:24px}
-  #accounts table{min-width:600px}#topics table{min-width:860px}#hooks table{min-width:760px}#apx table{min-width:640px}
+  #accounts table{min-width:600px}#topics table{min-width:780px}#topics td.t{min-width:150px}#hooks table{min-width:760px}#apx table{min-width:640px}
   #topics td:nth-child(3){min-width:260px}#hooks td:nth-child(3){min-width:240px}
   @media(max-width:700px){.wrap{padding:0 16px}h1{font-size:34px}h1 img{width:40px;height:40px}h2{font-size:24px}section{padding:40px 0}header{padding:36px 0 28px}body{font-size:16px}}
 </style>
@@ -83,10 +79,9 @@
     <h2>2. Which topics win and which don't (based on data)</h2>
     <p>In every row the subject mattered less than the packaging: the hits added an actual person's story, a surprise, or a format.</p>
     <div class="tw"><table>
-      <thead><tr><th>Verdict</th><th>Topic type</th><th>What the hits did that the misses didn't</th><th>Copy this</th><th>Avoid this</th></tr></thead>
+      <thead><tr><th>Topic type</th><th>What the hits did that the misses didn't</th><th>Copy this</th><th>Avoid this</th></tr></thead>
       <tbody id="vt"></tbody>
     </table></div>
-    <p class="small">Win = most reels in the group beat the account's median views; Mixed = about half; Lose = a third or fewer.</p>
   </div>
 </section>
 
@@ -152,7 +147,7 @@ var APX=[
 ];
 
 function lk(x){if(typeof x==='string')return esc(x);return x.map(function(r){return esc(r[2])+L(r[0],r[1])+' <span class="x">('+r[3]+')</span>';}).join('<br>');}
-document.getElementById('vt').innerHTML=T.map(function(t){return '<tr><td><span class="pill '+t[0]+'">'+t[0]+'</span></td><td class="t">'+esc(t[1])+'</td><td>'+esc(t[2])+'</td><td>'+lk(t[3])+'</td><td>'+lk(t[4])+'</td></tr>';}).join('');
+document.getElementById('vt').innerHTML=T.map(function(t){return '<tr><td class="t">'+esc(t[1])+'</td><td>'+esc(t[2])+'</td><td>'+lk(t[3])+'</td><td>'+lk(t[4])+'</td></tr>';}).join('');
 document.getElementById('hk').innerHTML=H.map(function(h,i){var q=h[1].map(function(r){return L(r[0],r[2])+' <span class="x">'+esc(r[3])+'</span>';}).join(' / ');return '<tr><td>'+(i+1)+'</td><td class="t">'+esc(h[0])+'</td><td>'+q+'</td><td>'+esc(h[2])+'</td><td><button class="play" data-code="'+h[1][0][0]+'" aria-expanded="false">&#9654; Play</button></td></tr>';}).join('');
 document.getElementById('ap').innerHTML=APX.map(function(a){return '<tr><td class="t">'+esc(a[0])+'</td><td>'+a[1].map(function(r){var v=r[3].indexOf('×')>-1?r[3]:r[3]+'×';return L(r[0],r[2])+' <span class="x">('+v+')</span>';}).join(' · ')+'</td></tr>';}).join('');
 var loaded=false;
